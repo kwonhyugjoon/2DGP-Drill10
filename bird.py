@@ -24,12 +24,16 @@ class Bird:
         if Bird.image == None:
             Bird.image = load_image('bird_animation.png')
         self.frame = 0
-
+        self.dir = random.choice([-1, 1])
 
     def draw(self):
-        self.image.clip_draw(bird_sprite[int(self.frame)][0], bird_sprite[int(self.frame)][1], 184, 167, self.x, self.y, 55, 50)
-
+        if self.dir == 1:
+            self.image.clip_draw(bird_sprite[int(self.frame)][0], bird_sprite[int(self.frame)][1], 184, 167, self.x, self.y, 55, 50)
+        elif self.dir == -1:
+            self.image.clip_composite_draw(bird_sprite[int(self.frame)][0], bird_sprite[int(self.frame)][1], 184, 167, 0, 'h', self.x, self.y, 55, 50)
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
-        self.x += WING_SPEED_PPS * game_framework.frame_time * PIXEL_PER_METER
+        self.x += self.dir * WING_SPEED_PPS * game_framework.frame_time * PIXEL_PER_METER
+        if self.x < 70 or self.x > 1530:
+            self.dir *= -1
